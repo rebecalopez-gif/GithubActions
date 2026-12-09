@@ -30,4 +30,8 @@ public class GestorIncidencias {
 		}
 		return false;
 	}
+
+	public List<Incidencia> listarIncidencias() {
+		return new ArrayList<>(incidencias);
+	}
 }
