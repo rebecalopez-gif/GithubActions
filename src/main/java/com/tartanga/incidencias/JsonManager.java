@@ -1,12 +1,12 @@
 package com.tartanga.incidencias;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class JsonManager {
 
@@ -16,15 +16,17 @@ public class JsonManager {
         mapper = new ObjectMapper();
     }
 
-    public void guardarIncidencias(List<Incidencia> incidencias, String nombreFichero) {
+    public void guardarIncidencias(List<Incidencia> incidencias,
+            String nombreFichero) {
 
         try {
-            mapper.writerWithDefaultPrettyPrinter()
-                  .writeValue(new File(nombreFichero), incidencias);
+
+            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(nombreFichero), incidencias);
 
             System.out.println("Incidencias guardadas correctamente");
 
         } catch (IOException e) {
+
             System.out.println("Error al guardar incidencias");
             e.printStackTrace();
         }
@@ -33,12 +35,13 @@ public class JsonManager {
     public List<Incidencia> cargarIncidencias(String nombreFichero) {
 
         try {
-            return mapper.readValue(
-                    new File(nombreFichero),
-                    new TypeReference<List<Incidencia>>() {
-                    });
+
+            return mapper.readValue(new File(nombreFichero),new TypeReference<List<Incidencia>>() {
+                
+            });
 
         } catch (IOException e) {
+
             System.out.println("Error al cargar incidencias");
             return new ArrayList<>();
         }
